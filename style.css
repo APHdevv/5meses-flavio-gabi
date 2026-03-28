@@ -1,0 +1,476 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at 20% 30%, #1a1a2e, #0a0a1a);
+    font-family: 'Segoe UI', 'Poppins', 'Courier New', monospace;
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== CABELO DA RAPUNZEL ========== */
+.hair-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hair-strand {
+    position: absolute;
+    background: linear-gradient(135deg, #f3e5ab, #e6c87c);
+    width: 8px;
+    border-radius: 50%;
+    opacity: 0.35;
+    animation: sway 12s infinite ease-in-out;
+    filter: blur(1px);
+}
+
+@keyframes sway {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(15px) rotate(5deg); }
+}
+
+/* ========== LANTERNAS FLUTUANTES ========== */
+.lantern {
+    position: fixed;
+    pointer-events: none;
+    background: radial-gradient(circle, #ffcc66, #ffaa33);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: floatLantern 12s linear forwards;
+    z-index: 1;
+    box-shadow: 0 0 15px #ffaa66;
+}
+
+@keyframes floatLantern {
+    0% {
+        transform: translateY(100vh) scale(0.4);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-20vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ========== FRASES FLUTUANTES ========== */
+.floating-quote {
+    position: fixed;
+    font-size: 14px;
+    color: #ffdd99;
+    text-shadow: 0 0 5px #ffaa33;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 12px;
+    border-radius: 40px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: floatQuote 15s linear forwards;
+    z-index: 1;
+    font-style: italic;
+}
+
+@keyframes floatQuote {
+    0% {
+        transform: translateX(-20%) translateY(100vh);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateX(20%) translateY(-20vh);
+        opacity: 0;
+    }
+}
+
+/* ========== FLORES DECORATIVAS ========== */
+.flower {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    animation: flowerFloat 14s linear forwards;
+    z-index: 1;
+    opacity: 0.6;
+}
+
+@keyframes flowerFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========== SOL DO FILME ========== */
+.sun-icon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: spinSun 20s infinite linear;
+    filter: drop-shadow(0 0 10px #ffaa66);
+}
+
+@keyframes spinSun {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ========== LIVRO (CONTÊINER PRINCIPAL) ========== */
+.book {
+    max-width: 700px;
+    width: 100%;
+    margin: 20px auto;
+    background: rgba(10, 10, 20, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 48px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(212, 175, 55, 0.1);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+/* CAPA */
+.cover {
+    text-align: center;
+    padding: 40px 24px;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    position: relative;
+}
+
+.lantern-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(255,200,100,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cover img {
+    max-width: 90%;
+    max-height: 50vh;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    margin-bottom: 30px;
+    border: 2px solid #d4af37;
+}
+
+.cover-text h1 {
+    font-size: 42px;
+    background: linear-gradient(135deg, #ffd966, #ffaa33);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.cover-text p {
+    font-size: 20px;
+    color: #ffcc88;
+    margin-bottom: 8px;
+}
+
+.cover-sub {
+    font-size: 14px;
+    color: #ccaa88;
+    margin-top: 10px;
+}
+
+.open-book {
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid #ffcc66;
+    color: #fff0cc;
+    padding: 12px 30px;
+    border-radius: 60px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 30px;
+}
+
+.open-book:hover {
+    background: rgba(212, 175, 55, 0.5);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px #ffaa66;
+}
+
+/* CONTEÚDO DO LIVRO */
+.book-content {
+    padding: 32px 24px 40px;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 38px;
+    background: linear-gradient(135deg, #ffd966, #ffaa33);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 18px;
+    color: #ffcc88;
+    font-style: italic;
+}
+
+.music-control {
+    margin-top: 20px;
+}
+
+.music-btn {
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid #ffcc66;
+    color: #fff0cc;
+    padding: 10px 24px;
+    border-radius: 60px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(4px);
+    font-weight: bold;
+}
+
+.music-btn:hover {
+    background: rgba(212, 175, 55, 0.5);
+    transform: scale(1.02);
+    box-shadow: 0 0 10px #ffaa66;
+}
+
+/* Prefácio */
+.preface {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 28px;
+    margin-bottom: 48px;
+    border-left: 4px solid #ffcc66;
+}
+
+.preface h2 {
+    font-size: 24px;
+    color: #ffdd99;
+    margin-bottom: 8px;
+}
+
+.preface p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #f5f0e0;
+}
+
+/* LINHA DO TEMPO */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, #ffcc66, #ff8866, #ffcc66);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    padding-left: 28px;
+    transition: all 0.3s ease;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, #ffcc88, #ffaa66);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 170, 102, 0.4);
+    z-index: 2;
+}
+
+.timeline-date {
+    font-size: 13px;
+    color: #ffcc88;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: inline-block;
+    background: rgba(255, 170, 102, 0.2);
+    padding: 4px 14px;
+    border-radius: 60px;
+    font-weight: 600;
+}
+
+.timeline-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 10px 0 12px;
+    color: #ffbb88;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-title i {
+    font-style: normal;
+    font-size: 26px;
+}
+
+.timeline-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f5f0e0;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 14px 18px;
+    border-radius: 24px;
+    border-left: 3px solid #ffaa66;
+    margin-top: 6px;
+}
+
+.timeline-text strong {
+    color: #ffbb88;
+}
+
+.timeline-extra {
+    font-size: 13px;
+    color: #ddbb88;
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 2px dashed rgba(255, 170, 102, 0.5);
+}
+
+/* POEMA */
+.poem {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 28px;
+    padding: 32px;
+    margin: 48px 0 32px;
+    text-align: center;
+    border: 1px solid rgba(255, 170, 102, 0.4);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.poem h3 {
+    font-size: 28px;
+    color: #ffcc88;
+    margin-bottom: 24px;
+}
+
+.poem p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #f5f0e0;
+    font-style: italic;
+}
+
+.poem .sunset {
+    color: #ffaa66;
+    font-size: 1.2em;
+    text-shadow: 0 0 5px #ff8844;
+}
+
+.flower-decoration {
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin-top: 20px;
+    opacity: 0.8;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 170, 102, 0.3);
+    font-size: 16px;
+    color: #ffbb99;
+}
+
+.footer p {
+    font-style: italic;
+}
+
+@media (max-width: 550px) {
+    .book-content {
+        padding: 24px 16px 32px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .timeline-title {
+        font-size: 18px;
+    }
+
+    .timeline-text {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+
+    .timeline-extra {
+        font-size: 12px;
+    }
+
+    .preface h2 {
+        font-size: 20px;
+    }
+
+    .cover-text h1 {
+        font-size: 32px;
+    }
+
+    .cover-text p {
+        font-size: 18px;
+    }
+
+    .open-book {
+        font-size: 16px;
+        padding: 10px 24px;
+    }
+
+    .poem p {
+        font-size: 15px;
+    }
+
+    .poem h3 {
+        font-size: 22px;
+    }
+}
